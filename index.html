@@ -1,10 +1,11 @@
 
 const synth = window.speechSynthesis;
-
 let voiceQueue = [];
 let isSpeaking = false;
 
 function speak(text) {
+  if (!text) return;
+
   voiceQueue.push(text);
   playNext();
 }
@@ -14,37 +15,39 @@ function playNext() {
 
   isSpeaking = true;
 
-  const voice = new SpeechSynthesisUtterance(voiceQueue.shift());
+  const utterance = new SpeechSynthesisUtterance(
+    voiceQueue.shift()
+  );
 
-  voice.lang = "en-IN";
-  voice.rate = 0.95;
-  voice.pitch = 1.15;
-  voice.volume = 1;
+  utterance.lang = "en-IN";
+  utterance.rate = 0.95;
+  utterance.pitch = 1.15;
+  utterance.volume = 1;
 
-  voice.onend = () => {
+  utterance.onend = () => {
     isSpeaking = false;
     playNext();
   };
 
-  voice.onerror = () => {
+  utterance.onerror = () => {
     isSpeaking = false;
     playNext();
   };
 
-  synth.speak(voice);
+  synth.speak(utterance);
 }
 
-// Friendly welcome
 function priyaWelcome() {
   speak("Hey Subrata!");
   speak("How are you today?");
-  speak("I am Priya. It's so nice to talk with you!");
+  speak("I am Priya. Let's have a lovely conversation!");
 }
 
-// AI reply
 function priyaReply(reply) {
   speak(reply);
 }
 
-// Start
-priyaWelcome();
+// Call this from your Start button
+function startPriya() {
+  priyaWelcome();
+}
