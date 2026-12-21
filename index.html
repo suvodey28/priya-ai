@@ -1,20 +1,43 @@
 
-function speak(text) {
-  const synth = window.speechSynthesis;
+const synth = window.speechSynthesis;
 
-  const voice = new SpeechSynthesisUtterance(text);
+let voiceQueue = [];
+let isSpeaking = false;
+
+function speak(text) {
+  voiceQueue.push(text);
+  playNext();
+}
+
+function playNext() {
+  if (isSpeaking || voiceQueue.length === 0) return;
+
+  isSpeaking = true;
+
+  const voice = new SpeechSynthesisUtterance(voiceQueue.shift());
 
   voice.lang = "en-IN";
   voice.rate = 0.95;
-  voice.pitch = 1.2;
+  voice.pitch = 1.15;
   voice.volume = 1;
+
+  voice.onend = () => {
+    isSpeaking = false;
+    playNext();
+  };
+
+  voice.onerror = () => {
+    isSpeaking = false;
+    playNext();
+  };
 
   synth.speak(voice);
 }
 
 // Friendly welcome
 function priyaWelcome() {
-  speak("Hey Subrata! How are you today?");
+  speak("Hey Subrata!");
+  speak("How are you today?");
   speak("I am Priya. It's so nice to talk with you!");
 }
 
@@ -23,8 +46,5 @@ function priyaReply(reply) {
   speak(reply);
 }
 
-// Start Priya
+// Start
 priyaWelcome();
-
-// Later, when AI generates a reply:
-// priyaReply(reply);
