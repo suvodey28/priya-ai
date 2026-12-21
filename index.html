@@ -1,34 +1,30 @@
 
 function speak(text) {
-  if (!window.speechSynthesis) {
-    alert("Voice not supported");
-    return;
-  }
-
   const synth = window.speechSynthesis;
-  synth.cancel();
 
-  function playVoice() {
-    const voices = synth.getVoices();
+  const voice = new SpeechSynthesisUtterance(text);
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en-IN";
-    utterance.rate = 0.9;
-    utterance.pitch = 1.1;
-    utterance.volume = 1;
+  voice.lang = "en-IN";
+  voice.rate = 0.95;
+  voice.pitch = 1.2;
+  voice.volume = 1;
 
-    const femaleVoice = voices.find(v =>
-      /female|samantha|veena/i.test(v.name)
-    );
-
-    if (femaleVoice) utterance.voice = femaleVoice;
-
-    synth.speak(utterance);
-  }
-
-  if (synth.getVoices().length > 0) {
-    playVoice();
-  } else {
-    synth.onvoiceschanged = playVoice;
-  }
+  synth.speak(voice);
 }
+
+// Friendly welcome
+function priyaWelcome() {
+  speak("Hey Subrata! How are you today?");
+  speak("I am Priya. It's so nice to talk with you!");
+}
+
+// AI reply
+function priyaReply(reply) {
+  speak(reply);
+}
+
+// Start Priya
+priyaWelcome();
+
+// Later, when AI generates a reply:
+// priyaReply(reply);
