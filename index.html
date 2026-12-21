@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04152c">
+<title>PRIYA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#041326;color:#eaf8ff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{display:flex;justify-content:space-between;
+ padding:20px;align-items:center}
+.brand{color:#51ceff;font-size:25px;font-weight:bold}
+.sub{color:#8caec7;font-size:12px;margin-top:5px}
+main{padding:18px;max-width:600px;margin:auto}
+.hero{
+ text-align:center;padding:25px 10px;
+ border:1px solid #155d88;border-radius:22px;
+ background:linear-gradient(145deg,#092c50,#06172d);
+ box-shadow:0 0 25px #0879bb44;
+}
+.orb{
+ width:125px;height:125px;border-radius:50%;
+ margin:10px auto 20px;
+ display:grid;place-items:center;
+ border:2px solid #54d5ff;
+ box-shadow:0 0 30px #00aaff;
+ font-size:48px;color:#53d7ff;
+ background:radial-gradient(#174f78,#06152d);
+}
+h1{font-size:27px;margin:10px}
+p{color:#a9cce2}
+button{
+ background:#087fc1;color:white;border:1px solid #37caff;
+ padding:13px;border-radius:13px;
+ font-size:15px;cursor:pointer;
+}
+.voice{width:100%;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:22px}
+.tile{
+ padding:20px 10px;border-radius:16px;
+ background:#092744;border:1px solid #14618c;
+ text-align:center;cursor:pointer;
+}
+.tile b{display:block;margin-top:10px}
+.chat{margin-top:22px}
+#messages{
+ height:180px;overflow:auto;padding:12px;
+ border:1px solid #164d72;border-radius:15px;
+ background:#071c32;margin-bottom:10px;
+}
+input,textarea{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #2676a0;background:#09213a;
+ color:white;font-size:16px;margin-bottom:9px;
+}
+.send{width:100%}
+#status{color:#55d5ff;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="brand">✦ PRIYA AI</div>
+  <div class="sub">YOUR PERSONAL ASSISTANT</div>
+ </div>
+ <div>⚙️</div>
+</header>
+<main>
+<section class="hero">
+ <div class="orb">P</div>
+ <h1>Good evening,</h1>
+ <h1>Subroto Sir 💙</h1>
+ <p>Priya is ready to assist you.</p>
+ <div id="status">Your assistant is online</div>
+ <button class="voice" onclick="speak('Hello Subroto Sir. I am Priya. How can I help you today?')">
+ 🎙 Talk with Priya
+ </button>
+</section>
+
+<div class="grid">
+ <div class="tile" onclick="document.getElementById('msg').focus()">💬<b>AI Chat</b></div>
+ <div class="tile" onclick="speak('Hello Subroto Sir. Welcome to Priya AI.')">🌍<b>Knowledge</b></div>
+ <div class="tile" onclick="alert('Photo Studio coming soon!')">📸<b>Photo Studio</b></div>
+ <div class="tile" onclick="showNotes()">📝<b>Smart Notes</b></div>
+ <div class="tile" onclick="speak('Your smart tools are ready, Sir.')">🛠️<b>Smart Tools</b></div>
+ <div class="tile" onclick="showDate()">📅<b>Today</b></div>
+</div>
+
+<section class="chat">
+ <h3>💙 Chat with Priya</h3>
+ <div id="messages">Priya: Hello Subroto Sir! How can I help you?</div>
+ <input id="msg" placeholder="Ask Priya anything...">
+ <button class="send" onclick="send()">Send message ➤</button>
+</section>
+</main>
+<script>
+function speak(text){
+ if(!('speechSynthesis' in window)){
+  alert('Voice is not supported in this browser.');
+  return;
+ }
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(text);
+ u.lang='en-IN';
+ u.rate=0.92;
+ let voices=speechSynthesis.getVoices();
+ let female=voices.find(v=>/female/i.test(v.name));
+ if(female)u.voice=female;
+ speechSynthesis.speak(u);
+}
+function send(){
+ let input=document.getElementById('msg');
+ let text=input.value.trim();
+ if(!text)return;
+ let box=document.getElementById('messages');
+ box.innerHTML+='<p><b>You:</b> '+safe(text)+'</p>';
+ let answer='I am here to help you, Subroto Sir. Tell me more.';
+ if(/hello|hi/i.test(text))answer='Hello Subroto Sir! How are you today?';
+ if(/your name/i.test(text))answer='My name is Priya, your personal assistant.';
+ if(/time/i.test(text))answer='The current time is '+new Date().toLocaleTimeString();
+ box.innerHTML+='<p><b>Priya:</b> '+answer+'</p>';
+ box.scrollTop=box.scrollHeight;
+ input.value='';
+ speak(answer);
+}
+function safe(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function showDate(){
+ speak('Today is '+new Date().toDateString());
+}
+function showNotes(){
+ let n=prompt('Subroto Sir, enter your note:');
+ if(n){
+  let old=localStorage.getItem('priyaNotes')||'';
+  localStorage.setItem('priyaNotes',old+'\n'+n);
+  alert('Your note is saved, Sir!');
+ }
+}
+</script>
+</body>
+</html>
