@@ -1,316 +1,34 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#04152c">
-<title>PRIYA AI</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#041326;color:#eaf8ff;
- font-family:Arial,sans-serif;min-height:100vh;
+function speak(text) {
+  if (!window.speechSynthesis) {
+    alert("Voice not supported");
+    return;
+  }
+
+  const synth = window.speechSynthesis;
+  synth.cancel();
+
+  function playVoice() {
+    const voices = synth.getVoices();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-IN";
+    utterance.rate = 0.9;
+    utterance.pitch = 1.1;
+    utterance.volume = 1;
+
+    const femaleVoice = voices.find(v =>
+      /female|samantha|veena/i.test(v.name)
+    );
+
+    if (femaleVoice) utterance.voice = femaleVoice;
+
+    synth.speak(utterance);
+  }
+
+  if (synth.getVoices().length > 0) {
+    playVoice();
+  } else {
+    synth.onvoiceschanged = playVoice;
+  }
 }
-header{
- display:flex;justify-content:space-between;
- padding:20px;align-items:center
-}
-.brand{color:#51ceff;font-size:25px;font-weight:bold}
-.sub{color:#8caec7;font-size:12px;margin-top:5px}
-main{padding:18px;max-width:600px;margin:auto}
-.hero{
- text-align:center;padding:25px 10px;
- border:1px solid #155d88;border-radius:22px;
- background:linear-gradient(145deg,#092c50,#06172d);
- box-shadow:0 0 25px #0879bb44;
-}
-.orb{
- width:125px;height:125px;border-radius:50%;
- margin:10px auto 20px;display:grid;place-items:center;
- border:2px solid #54d5ff;
- box-shadow:0 0 30px #00aaff;
- font-size:48px;color:#53d7ff;
- background:radial-gradient(#174f78,#06152d);
-}
-h1{font-size:27px;margin:10px}
-p{color:#a9cce2}
-button{
- background:#087fc1;color:white;border:1px solid #37caff;
- padding:13px;border-radius:13px;
- font-size:15px;cursor:pointer;
-}
-button:disabled{opacity:.5}
-.voice{width:100%;margin-top:15px}
-.microw{display:flex;gap:8px;align-items:center}
-.microw input{flex:1;min-width:0}
-.mic{min-width:55px;font-size:21px}
-.stop{background:#a52d45;border-color:#ff7189}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px;margin-top:22px
-}
-.tile{
- padding:20px 10px;border-radius:16px;
- background:#092744;border:1px solid #14618c;
- text-align:center;cursor:pointer;
-}
-.tile b{display:block;margin-top:10px}
-.chat{margin-top:22px}
-#messages{
- height:200px;overflow:auto;padding:12px;
- border:1px solid #164d72;border-radius:15px;
- background:#071c32;margin-bottom:10px;
-}
-#messages p{overflow-wrap:anywhere}
-input,select{
- width:100%;padding:14px;border-radius:12px;
- border:1px solid #2676a0;background:#09213a;
- color:white;font-size:16px;margin-bottom:9px;
-}
-.send{width:100%}
-#status{color:#55d5ff;font-size:13px;margin-top:10px}
-.small{font-size:12px;color:#8caec7}
-</style>
-</head>
-<body>
-
-<header>
- <div>
-  <div class="brand">✦ PRIYA AI</div>
-  <div class="sub">YOUR PERSONAL ASSISTANT</div>
- </div>
- <div>⚙️</div>
-</header>
-
-<main>
-<section class="hero">
- <div class="orb">P</div>
- <h1>Good evening,</h1>
- <h1>Subroto Sir 💙</h1>
- <p>Priya is ready to assist you.</p>
- <div id="status">Your assistant is online</div>
-
- <button class="voice" id="talkBtn" onclick="toggleMic()">
- 🎙 Talk with Priya
- </button>
- <p class="small">Tap to speak. Tap again to stop listening.</p>
-</section>
-
-<div class="grid">
- <div class="tile" onclick="document.getElementById('msg').focus()">💬<b>AI Chat</b></div>
- <div class="tile" onclick="speak('Hello Subroto Sir. Welcome to Priya AI.')">🌍<b>Knowledge</b></div>
- <div class="tile" onclick="alert('Photo Studio coming soon!')">📸<b>Photo Studio</b></div>
- <div class="tile" onclick="showNotes()">📝<b>Smart Notes</b></div>
- <div class="tile" onclick="speak('Your smart tools are ready, Sir.')">🛠️<b>Smart Tools</b></div>
- <div class="tile" onclick="showDate()">📅<b>Today</b></div>
-</div>
-
-<section class="chat">
- <h3>💙 Chat with Priya</h3>
-
- <label for="language">Voice language</label>
- <select id="language">
-  <option value="en-IN">English</option>
-  <option value="hi-IN">Hindi</option>
-  <option value="bn-IN">Bengali</option>
- </select>
-
- <div id="messages">
-  <p><b>Priya:</b> Hello Subroto Sir! How can I help you?</p>
- </div>
-
- <div class="microw">
-  <input id="msg" placeholder="Ask Priya anything...">
-  <button class="mic" onclick="toggleMic()" title="Speak">
-   🎤
-  </button>
- </div>
-
- <button class="send" onclick="send()">Send message ➤</button>
-</section>
-</main>
-
-<script>
-let recognition=null;
-let listening=false;
-
-const statusText=document.getElementById('status');
-const talkBtn=document.getElementById('talkBtn');
-const language=document.getElementById('language');
-const messages=document.getElementById('messages');
-
-function addMessage(who,text){
- const p=document.createElement('p');
- const b=document.createElement('b');
- b.textContent=who+': ';
- p.appendChild(b);
- p.appendChild(document.createTextNode(text));
- messages.appendChild(p);
- messages.scrollTop=messages.scrollHeight;
-}
-
-function speak(text){
- if(!('speechSynthesis' in window)){
-  statusText.textContent='Voice playback is not supported.';
-  return;
- }
-
- window.speechSynthesis.cancel();
-
- const u=new SpeechSynthesisUtterance(text);
- u.lang=language.value;
- u.rate=0.95;
- u.pitch=1.08;
- u.volume=1;
-
- const voices=window.speechSynthesis.getVoices();
- const lang=language.value.toLowerCase().slice(0,2);
-
- const matching=voices.filter(v=>
-  v.lang.toLowerCase().startsWith(lang)
- );
-
- const preferred=matching.find(v=>
-  /female|samantha|zira|karen|veena|heera|google.*female/i.test(v.name)
- );
-
- if(preferred){
-  u.voice=preferred;
- }else if(matching.length){
-  u.voice=matching[0];
- }
-
- u.onend=()=>{
-  statusText.textContent='Your assistant is online';
- };
-
- window.speechSynthesis.speak(u);
-}
-
-function createRecognition(){
- const SpeechRecognition=
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
-
- if(!SpeechRecognition)return null;
-
- const r=new SpeechRecognition();
- r.lang=language.value;
- r.continuous=false;
- r.interimResults=false;
- r.maxAlternatives=1;
-
- r.onstart=()=>{
-  listening=true;
-  talkBtn.textContent='🔴 Listening... Tap to stop';
-  statusText.textContent='I am listening, Sir...';
- };
-
- r.onresult=(event)=>{
-  const text=event.results[0][0].transcript;
-  document.getElementById('msg').value=text;
-  statusText.textContent='Voice received. Preparing reply...';
-  send();
- };
-
- r.onerror=(event)=>{
-  statusText.textContent=
-   event.error==='not-allowed'
-   ?'Microphone permission denied. Allow microphone access in Safari settings.'
-   :'Voice error: '+event.error+'. Please try again.';
- };
-
- r.onend=()=>{
-  listening=false;
-  talkBtn.textContent='🎙 Talk with Priya';
- };
-
- return r;
-}
-
-function toggleMic(){
- if(listening){
-  if(recognition)recognition.stop();
-  return;
- }
-
- if(!('SpeechRecognition' in window) &&
-    !('webkitSpeechRecognition' in window)){
-  statusText.textContent=
-   'Voice recognition is not supported in this browser. Try a supported browser.';
-  return;
- }
-
- recognition=createRecognition();
-
- if(!recognition)return;
-
- try{
-  recognition.start();
- }catch(e){
-  statusText.textContent='Please wait and try again.';
- }
-}
-
-function getAnswer(text){
- const t=text.toLowerCase();
-
- if(/hello|hi|hey|namaste/.test(t)){
-  return 'Hello Subroto Sir! How are you today?';
- }
- if(/your name|who are you/.test(t)){
-  return 'My name is Priya. I am your personal assistant.';
- }
- if(/time/.test(t)){
-  return 'The current time is '+new Date().toLocaleTimeString();
- }
- if(/date|today/.test(t)){
-  return 'Today is '+new Date().toDateString();
- }
- if(/how are you/.test(t)){
-  return 'I am doing well, Subroto Sir. How can I help you?';
- }
- return 'I heard you, Subroto Sir. I am Priya. I can help with your questions. Please tell me more.';
-}
-
-function send(){
- const input=document.getElementById('msg');
- const text=input.value.trim();
-
- if(!text)return;
-
- addMessage('You',text);
-
- const answer=getAnswer(text);
- addMessage('Priya',answer);
-
- input.value='';
- speak(answer);
-}
-
-document.getElementById('msg').addEventListener('keydown',e=>{
- if(e.key==='Enter')send();
-});
-
-language.addEventListener('change',()=>{
- if(listening && recognition)recognition.stop();
-});
-
-function showDate(){
- const answer='Today is '+new Date().toDateString();
- addMessage('Priya',answer);
- speak(answer);
-}
-
-function showNotes(){
- const n=prompt('Subroto Sir, enter your note:');
- if(n){
-  const old=localStorage.getItem('priyaNotes')||'';
-  localStorage.setItem('priyaNotes',old+'\n'+n);
-  alert('Your note is saved, Sir!');
- }
-}
-</script>
-</body>
-</html>
