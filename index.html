@@ -9,71 +9,181 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#041326;color:#eaf8ff;
- font-family:Arial,sans-serif;min-height:100vh;
+ margin:0;
+ background:#041326;
+ color:#eaf8ff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
+
 header{
- display:flex;justify-content:space-between;
- padding:20px;align-items:center
+ display:flex;
+ justify-content:space-between;
+ padding:20px;
+ align-items:center
 }
-.brand{color:#51ceff;font-size:25px;font-weight:bold}
-.sub{color:#8caec7;font-size:12px;margin-top:5px}
-main{padding:18px;max-width:600px;margin:auto}
+
+.brand{
+ color:#51ceff;
+ font-size:25px;
+ font-weight:bold
+}
+
+.sub{
+ color:#8caec7;
+ font-size:12px;
+ margin-top:5px
+}
+
+main{
+ padding:18px;
+ max-width:600px;
+ margin:auto
+}
+
 .hero{
- text-align:center;padding:25px 10px;
- border:1px solid #155d88;border-radius:22px;
+ text-align:center;
+ padding:25px 10px;
+ border:1px solid #155d88;
+ border-radius:22px;
  background:linear-gradient(145deg,#092c50,#06172d);
  box-shadow:0 0 25px #0879bb44;
 }
+
 .orb{
- width:125px;height:125px;border-radius:50%;
- margin:10px auto 20px;display:grid;place-items:center;
+ width:125px;
+ height:125px;
+ border-radius:50%;
+ margin:10px auto 20px;
+ display:grid;
+ place-items:center;
  border:2px solid #54d5ff;
  box-shadow:0 0 30px #00aaff;
- font-size:48px;color:#53d7ff;
+ font-size:48px;
+ color:#53d7ff;
  background:radial-gradient(#174f78,#06152d);
 }
+
 h1{font-size:27px;margin:10px}
 p{color:#a9cce2}
+
 button{
- background:#087fc1;color:white;border:1px solid #37caff;
- padding:13px;border-radius:13px;
- font-size:15px;cursor:pointer;
+ background:#087fc1;
+ color:white;
+ border:1px solid #37caff;
+ padding:13px;
+ border-radius:13px;
+ font-size:15px;
+ cursor:pointer;
 }
+
 button:disabled{opacity:.5}
-.voice{width:100%;margin-top:15px}
-.microw{display:flex;gap:8px;align-items:center}
-.microw input{flex:1;min-width:0}
-.mic{min-width:55px;font-size:21px}
-.stop{background:#a52d45;border-color:#ff7189}
+
+.voice{
+ width:100%;
+ margin-top:15px
+}
+
+.microw{
+ display:flex;
+ gap:8px;
+ align-items:center
+}
+
+.microw input{
+ flex:1;
+ min-width:0
+}
+
+.mic{
+ min-width:55px;
+ font-size:21px
+}
+
+.stop{
+ background:#a52d45;
+ border-color:#ff7189
+}
+
 .grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px;margin-top:22px
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:22px
 }
+
 .tile{
- padding:20px 10px;border-radius:16px;
- background:#092744;border:1px solid #14618c;
- text-align:center;cursor:pointer;
+ padding:20px 10px;
+ border-radius:16px;
+ background:#092744;
+ border:1px solid #14618c;
+ text-align:center;
+ cursor:pointer;
 }
-.tile b{display:block;margin-top:10px}
+
+.tile b{
+ display:block;
+ margin-top:10px
+}
+
 .chat{margin-top:22px}
+
 #messages{
- height:200px;overflow:auto;padding:12px;
- border:1px solid #164d72;border-radius:15px;
- background:#071c32;margin-bottom:10px;
+ height:200px;
+ overflow:auto;
+ padding:12px;
+ border:1px solid #164d72;
+ border-radius:15px;
+ background:#071c32;
+ margin-bottom:10px;
 }
+
 #messages p{overflow-wrap:anywhere}
+
 input,select{
- width:100%;padding:14px;border-radius:12px;
- border:1px solid #2676a0;background:#09213a;
- color:white;font-size:16px;margin-bottom:9px;
+ width:100%;
+ padding:14px;
+ border-radius:12px;
+ border:1px solid #2676a0;
+ background:#09213a;
+ color:white;
+ font-size:16px;
+ margin-bottom:9px;
 }
+
 .send{width:100%}
-#status{color:#55d5ff;font-size:13px;margin-top:10px}
-.small{font-size:12px;color:#8caec7}
-.actions{display:flex;gap:8px;margin-top:10px}
+
+#status{
+ color:#55d5ff;
+ font-size:13px;
+ margin-top:10px;
+ min-height:18px;
+}
+
+.small{
+ font-size:12px;
+ color:#8caec7
+}
+
+.actions{
+ display:flex;
+ gap:8px;
+ margin-top:10px
+}
+
 .actions button{flex:1}
+
+.help{
+ margin-top:20px;
+ padding:15px;
+ border:1px solid #14618c;
+ border-radius:14px;
+ background:#092744;
+ font-size:13px;
+ color:#a9cce2;
+}
 </style>
 </head>
 
@@ -90,9 +200,12 @@ input,select{
 <main>
 
 <section class="hero">
+
  <div class="orb">P</div>
+
  <h1>Good evening,</h1>
  <h1>Subroto Sir 💙</h1>
+
  <p>Priya is ready to assist you.</p>
 
  <div id="status">Your assistant is online</div>
@@ -102,26 +215,48 @@ input,select{
  </button>
 
  <div class="actions">
-  <button onclick="stopVoice()" class="stop">⏹ Stop Voice</button>
+  <button class="stop" onclick="stopVoice()">⏹ Stop Voice</button>
   <button onclick="repeatVoice()">🔊 Repeat</button>
  </div>
 
  <p class="small">Tap microphone and speak to Priya.</p>
+
 </section>
 
 <div class="grid">
- <div class="tile" onclick="document.getElementById('msg').focus()">💬<b>AI Chat</b></div>
- <div class="tile" onclick="speak('Hello Subroto Sir. Welcome to Priya AI.')">🌍<b>Knowledge</b></div>
- <div class="tile" onclick="alert('Photo Studio coming soon!')">📸<b>Photo Studio</b></div>
- <div class="tile" onclick="showNotes()">📝<b>Smart Notes</b></div>
- <div class="tile" onclick="speak('Your smart tools are ready, Sir.')">🛠️<b>Smart Tools</b></div>
- <div class="tile" onclick="showDate()">📅<b>Today</b></div>
+
+ <div class="tile" onclick="document.getElementById('msg').focus()">
+  💬<b>AI Chat</b>
+ </div>
+
+ <div class="tile" onclick="speak('Hello Subroto Sir. Welcome to Priya AI.')">
+  🌍<b>Knowledge</b>
+ </div>
+
+ <div class="tile" onclick="alert('Photo Studio coming soon!')">
+  📸<b>Photo Studio</b>
+ </div>
+
+ <div class="tile" onclick="showNotes()">
+  📝<b>Smart Notes</b>
+ </div>
+
+ <div class="tile" onclick="speak('Your smart tools are ready, Sir.')">
+  🛠️<b>Smart Tools</b>
+ </div>
+
+ <div class="tile" onclick="showDate()">
+  📅<b>Today</b>
+ </div>
+
 </div>
 
 <section class="chat">
+
  <h3>💙 Chat with Priya</h3>
 
  <label for="language">Voice language</label>
+
  <select id="language">
   <option value="en-IN">English</option>
   <option value="hi-IN">Hindi</option>
@@ -138,111 +273,149 @@ input,select{
  </div>
 
  <button class="send" onclick="send()">Send message ➤</button>
+
 </section>
+
+<div class="help">
+ <b>Microphone Help</b>
+ <p>
+ Priya needs microphone permission.
+ Open this website in Safari using HTTPS
+ and allow microphone access when asked.
+ </p>
+</div>
 
 </main>
 
 <script>
 
+// VARIABLES
+
 let recognition = null;
 let listening = false;
 let lastReply = '';
+let finalTranscript = '';
 
 const statusText = document.getElementById('status');
 const talkBtn = document.getElementById('talkBtn');
 const language = document.getElementById('language');
 const messages = document.getElementById('messages');
 
+
+// VOICE INITIALIZATION
+
 let availableVoices = [];
 
 function loadVoices(){
  if(!window.speechSynthesis) return;
+
  availableVoices = speechSynthesis.getVoices();
 }
 
 if('speechSynthesis' in window){
  loadVoices();
+
  speechSynthesis.onvoiceschanged = loadVoices;
 }
 
-function addMessage(who,text){
- const p=document.createElement('p');
- const b=document.createElement('b');
 
- b.textContent=who+': ';
+// CHAT MESSAGE
+
+function addMessage(who,text){
+
+ const p = document.createElement('p');
+ const b = document.createElement('b');
+
+ b.textContent = who + ': ';
+
  p.appendChild(b);
  p.appendChild(document.createTextNode(text));
 
  messages.appendChild(p);
- messages.scrollTop=messages.scrollHeight;
+
+ messages.scrollTop = messages.scrollHeight;
 }
+
+
+// TEXT TO SPEECH
 
 function speak(text){
 
  if(!('speechSynthesis' in window)){
-  statusText.textContent='Voice playback not supported';
+  statusText.textContent = 'Voice playback not supported.';
   return;
  }
 
- const synth=window.speechSynthesis;
+ const synth = window.speechSynthesis;
 
  synth.cancel();
- synth.resume();
 
- lastReply=text;
+ lastReply = text;
 
- const u=new SpeechSynthesisUtterance(text);
+ const u = new SpeechSynthesisUtterance(text);
 
- u.lang=language.value;
- u.rate=0.90;
- u.pitch=1.10;
- u.volume=1;
+ u.lang = language.value;
+ u.rate = 0.90;
+ u.pitch = 1.10;
+ u.volume = 1;
 
- availableVoices=synth.getVoices();
+ availableVoices = synth.getVoices();
 
- const lang=language.value.slice(0,2).toLowerCase();
+ const lang = language.value.slice(0,2).toLowerCase();
 
- const matching=availableVoices.filter(v=>
+ const matching = availableVoices.filter(v =>
   v.lang.toLowerCase().startsWith(lang)
  );
 
- const preferred=matching.find(v=>
-  /female|samantha|zira|karen|veena|heera/i.test(v.name)
- );
-
- if(preferred){
-  u.voice=preferred;
- }else if(matching.length){
-  u.voice=matching[0];
+ if(matching.length > 0){
+  u.voice = matching[0];
  }
 
- u.onstart=()=>{
-  statusText.textContent='Priya is speaking... 💙';
+ u.onstart = () => {
+  statusText.textContent = 'Priya is speaking... 💙';
  };
 
- u.onend=()=>{
-  statusText.textContent='Your assistant is online';
+ u.onend = () => {
+  statusText.textContent = 'Your assistant is online';
  };
 
- u.onerror=(event)=>{
-  statusText.textContent='Voice error: '+event.error;
+ u.onerror = (event) => {
+  statusText.textContent = 'Voice error: ' + event.error;
  };
 
  synth.speak(u);
 }
 
+
+// STOP VOICE
+
 function stopVoice(){
+
  if(window.speechSynthesis){
   window.speechSynthesis.cancel();
  }
- statusText.textContent='Voice stopped';
+
+ if(listening && recognition){
+  recognition.abort();
+ }
+
+ statusText.textContent = 'Voice stopped';
 }
 
+
+// REPEAT VOICE
+
 function repeatVoice(){
+
  if(lastReply){
   speak(lastReply);
+ }else{
+  statusText.textContent = 'No previous voice available.';
  }
 }
+
+
+// CREATE SPEECH RECOGNITION
 
 function createRecognition(){
 
@@ -250,47 +423,110 @@ function createRecognition(){
   window.SpeechRecognition ||
   window.webkitSpeechRecognition;
 
- if(!SpeechRecognition) return null;
+ if(!SpeechRecognition){
+  statusText.textContent =
+   'Speech recognition not supported in this browser.';
+  return null;
+ }
 
- const r=new SpeechRecognition();
+ const r = new SpeechRecognition();
 
- r.lang=language.value;
- r.continuous=false;
- r.interimResults=false;
- r.maxAlternatives=1;
+ r.lang = language.value;
+ r.continuous = false;
+ r.interimResults = true;
+ r.maxAlternatives = 1;
 
- r.onstart=()=>{
-  listening=true;
-  talkBtn.textContent='🔴 Listening...';
-  statusText.textContent='I am listening, Sir...';
+ r.onstart = () => {
+
+  listening = true;
+  finalTranscript = '';
+
+  talkBtn.textContent = '🔴 Listening...';
+  statusText.textContent = 'Priya is listening...';
  };
 
- r.onresult=(event)=>{
-  const text=event.results[0][0].transcript;
+ r.onresult = (event) => {
 
-  document.getElementById('msg').value=text;
+  let interim = '';
 
-  statusText.textContent='Voice received...';
+  for(let i = event.resultIndex;
+      i < event.results.length; i++){
 
-  send();
+   const transcript = event.results[i][0].transcript;
+
+   if(event.results[i].isFinal){
+    finalTranscript += transcript;
+   }else{
+    interim += transcript;
+   }
+  }
+
+  document.getElementById('msg').value =
+   (finalTranscript + ' ' + interim).trim();
  };
 
- r.onerror=(event)=>{
-  statusText.textContent='Microphone error: '+event.error;
+ r.onerror = (event) => {
+
+  const errors = {
+   'not-allowed':'Microphone permission denied. Allow Safari microphone access.',
+   'service-not-allowed':'Speech service is blocked.',
+   'no-speech':'No voice detected. Please try again.',
+   'network':'Network error. Check your internet.',
+   'audio-capture':'Microphone not available.',
+   'aborted':'Listening stopped.'
+  };
+
+  statusText.textContent =
+   errors[event.error] || 'Mic error: ' + event.error;
  };
 
- r.onend=()=>{
-  listening=false;
-  talkBtn.textContent='🎙 Talk with Priya';
+ r.onend = () => {
+
+  listening = false;
+
+  talkBtn.textContent = '🎙 Talk with Priya';
+
+  const result = finalTranscript.trim();
+
+  recognition = null;
+
+  if(result){
+   document.getElementById('msg').value = result;
+   send();
+  }else{
+   statusText.textContent =
+    'No voice detected. Tap microphone and try again.';
+  }
  };
 
  return r;
 }
 
-function toggleMic(){
+
+// MICROPHONE PERMISSION + START
+
+async function toggleMic(){
 
  if(listening){
-  if(recognition) recognition.stop();
+
+  if(recognition){
+   recognition.stop();
+  }
+
+  return;
+ }
+
+ if(!window.isSecureContext){
+  statusText.textContent =
+   'HTTPS required. Open Priya AI using a secure website link.';
+  return;
+ }
+
+ if(!navigator.mediaDevices ||
+    !navigator.mediaDevices.getUserMedia){
+
+  statusText.textContent =
+   'Microphone access unavailable. Open in Safari.';
   return;
  }
 
@@ -299,28 +535,86 @@ function toggleMic(){
   window.webkitSpeechRecognition;
 
  if(!SpeechRecognition){
-  statusText.textContent='Speech recognition not supported. Try another browser.';
+
+  statusText.textContent =
+   'Speech recognition is not supported here.';
   return;
  }
 
- if(window.speechSynthesis){
-  window.speechSynthesis.cancel();
- }
-
- recognition=createRecognition();
-
- if(!recognition) return;
+ talkBtn.disabled = true;
+ statusText.textContent = 'Checking microphone permission...';
 
  try{
+
+  // CHECK MICROPHONE ACCESS
+
+  const stream = await navigator.mediaDevices.getUserMedia({
+   audio: true
+  });
+
+  // RELEASE TEST STREAM
+
+  stream.getTracks().forEach(track => track.stop());
+
+  // CREATE RECOGNITION
+
+  recognition = createRecognition();
+
+  if(!recognition){
+   talkBtn.disabled = false;
+   return;
+  }
+
+  if(window.speechSynthesis){
+   window.speechSynthesis.cancel();
+  }
+
+  finalTranscript = '';
+
   recognition.start();
- }catch(e){
-  statusText.textContent='Please try again.';
+
+ }catch(error){
+
+  recognition = null;
+
+  if(error.name === 'NotAllowedError' ||
+     error.name === 'PermissionDeniedError'){
+
+   statusText.textContent =
+    'Microphone denied. Allow microphone in iPhone Settings > Safari.';
+  }
+
+  else if(error.name === 'NotFoundError'){
+
+   statusText.textContent =
+    'No microphone found on this device.';
+  }
+
+  else if(error.name === 'NotReadableError'){
+
+   statusText.textContent =
+    'Microphone is busy. Close other apps using it.';
+  }
+
+  else{
+
+   statusText.textContent =
+    'Microphone error: ' + error.name;
+  }
+
+ }finally{
+
+  talkBtn.disabled = false;
+
  }
 }
 
+
+// SIMPLE AI RESPONSE
+
 function getAnswer(text){
 
- const t=text.toLowerCase();
+ const t = text.toLowerCase();
 
  if(/hello|hi|hey|namaste/.test(t)){
   return 'Hello Subroto Sir! How are you today?';
@@ -331,11 +625,11 @@ function getAnswer(text){
  }
 
  if(/time/.test(t)){
-  return 'The current time is '+new Date().toLocaleTimeString();
+  return 'The current time is ' + new Date().toLocaleTimeString();
  }
 
  if(/date|today/.test(t)){
-  return 'Today is '+new Date().toDateString();
+  return 'Today is ' + new Date().toDateString();
  }
 
  if(/how are you/.test(t)){
@@ -349,53 +643,79 @@ function getAnswer(text){
  return 'I heard you, Subroto Sir. I am Priya. Please tell me more.';
 }
 
+
+// SEND MESSAGE
+
 function send(){
 
- const input=document.getElementById('msg');
- const text=input.value.trim();
+ const input = document.getElementById('msg');
+
+ const text = input.value.trim();
 
  if(!text) return;
 
  addMessage('You',text);
 
- const answer=getAnswer(text);
+ const answer = getAnswer(text);
 
  addMessage('Priya',answer);
 
- input.value='';
+ input.value = '';
 
  speak(answer);
 }
 
+
+// ENTER KEY
+
 document.getElementById('msg').addEventListener('keydown',e=>{
- if(e.key==='Enter') send();
+
+ if(e.key === 'Enter'){
+  send();
+ }
+
 });
 
+
+// LANGUAGE CHANGE
+
 language.addEventListener('change',()=>{
+
  if(listening && recognition){
-  recognition.stop();
+  recognition.abort();
  }
+
 });
+
+
+// DATE
 
 function showDate(){
 
- const answer='Today is '+new Date().toDateString();
+ const answer =
+  'Today is ' + new Date().toDateString();
 
  addMessage('Priya',answer);
+
  speak(answer);
 }
 
+
+// SMART NOTES
+
 function showNotes(){
 
- const n=prompt('Subroto Sir, enter your note:');
+ const n = prompt('Subroto Sir, enter your note:');
 
- if(n){
-  const old=localStorage.getItem('priyaNotes')||'';
+ if(n && n.trim()){
+
+  const old = localStorage.getItem('priyaNotes') || '';
 
   localStorage.setItem('priyaNotes',old+'\n'+n);
 
   alert('Your note is saved, Sir!');
  }
+
 }
 
 </script>
