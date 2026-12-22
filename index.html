@@ -1,53 +1,261 @@
+</style>
+</head>
+<body>
 
-const synth = window.speechSynthesis;
-let voiceQueue = [];
-let isSpeaking = false;
+<header>
+ <div>
+  <div class="brand">✦ PRIYA AI</div>
+  <div class="sub">YOUR PERSONAL ASSISTANT</div>
+ </div>
+ <div>⚙️</div>
+</header>
 
-function speak(text) {
-  if (!text) return;
+<main>
+<section class="hero">
+ <div class="orb">P</div>
+ <h1>Good evening,</h1>
+ <h1>Subroto Sir 💙</h1>
+ <p>Priya is ready to assist you.</p>
+ <div id="status">Your assistant is online</div>
+ <button class="voice" onclick="speak('Hello Subroto Sir. I am Priya. How can I help you today?')">
 
-  voiceQueue.push(text);
-  playNext();
+ <button class="voice" id="talkBtn" onclick="toggleMic()">
+ 🎙 Talk with Priya
+ </button>
+ <p class="small">Tap to speak. Tap again to stop listening.</p>
+</section>
+
+<div class="grid">
+@@ -95,51 +108,205 @@ <h1>Subroto Sir 💙</h1>
+
+<section class="chat">
+ <h3>💙 Chat with Priya</h3>
+ <div id="messages">Priya: Hello Subroto Sir! How can I help you?</div>
+ <input id="msg" placeholder="Ask Priya anything...">
+
+ <label for="language">Voice language</label>
+ <select id="language">
+  <option value="en-IN">English</option>
+  <option value="hi-IN">Hindi</option>
+  <option value="bn-IN">Bengali</option>
+ </select>
+
+ <div id="messages">
+  <p><b>Priya:</b> Hello Subroto Sir! How can I help you?</p>
+ </div>
+
+ <div class="microw">
+  <input id="msg" placeholder="Ask Priya anything...">
+  <button class="mic" onclick="toggleMic()" title="Speak">
+   🎤
+  </button>
+ </div>
+
+ <button class="send" onclick="send()">Send message ➤</button>
+</section>
+</main>
+
+<script>
+let recognition=null;
+let listening=false;
+
+const statusText=document.getElementById('status');
+const talkBtn=document.getElementById('talkBtn');
+const language=document.getElementById('language');
+const messages=document.getElementById('messages');
+
+function addMessage(who,text){
+ const p=document.createElement('p');
+ const b=document.createElement('b');
+ b.textContent=who+': ';
+ p.appendChild(b);
+ p.appendChild(document.createTextNode(text));
+ messages.appendChild(p);
+ messages.scrollTop=messages.scrollHeight;
 }
 
-function playNext() {
-  if (isSpeaking || voiceQueue.length === 0) return;
+function speak(text){
+ if(!('speechSynthesis' in window)){
+  alert('Voice is not supported in this browser.');
+  statusText.textContent='Voice playback is not supported.';
+  return;
+ }
 
-  isSpeaking = true;
+ window.speechSynthesis.cancel();
 
-  const utterance = new SpeechSynthesisUtterance(
-    voiceQueue.shift()
-  );
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang=language.value;
+ u.rate=0.95;
+ u.pitch=1.08;
+ u.volume=1;
 
-  utterance.lang = "en-IN";
-  utterance.rate = 0.95;
-  utterance.pitch = 1.15;
-  utterance.volume = 1;
+ const voices=window.speechSynthesis.getVoices();
+ const lang=language.value.toLowerCase().slice(0,2);
 
-  utterance.onend = () => {
-    isSpeaking = false;
-    playNext();
-  };
+ const matching=voices.filter(v=>
+  v.lang.toLowerCase().startsWith(lang)
+ );
 
-  utterance.onerror = () => {
-    isSpeaking = false;
-    playNext();
-  };
+ const preferred=matching.find(v=>
+  /female|samantha|zira|karen|veena|heera|google.*female/i.test(v.name)
+ );
 
-  synth.speak(utterance);
+ if(preferred){
+  u.voice=preferred;
+ }else if(matching.length){
+  u.voice=matching[0];
+ }
+
+ u.onend=()=>{
+  statusText.textContent='Your assistant is online';
+ };
+
+ window.speechSynthesis.speak(u);
 }
 
-function priyaWelcome() {
-  speak("Hey Subrata!");
-  speak("How are you today?");
-  speak("I am Priya. Let's have a lovely conversation!");
+function createRecognition(){
+ const SpeechRecognition=
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition)return null;
+
+ const r=new SpeechRecognition();
+ r.lang=language.value;
+ r.continuous=false;
+ r.interimResults=false;
+ r.maxAlternatives=1;
+
+ r.onstart=()=>{
+  listening=true;
+  talkBtn.textContent='🔴 Listening... Tap to stop';
+  statusText.textContent='I am listening, Sir...';
+ };
+
+ r.onresult=(event)=>{
+  const text=event.results[0][0].transcript;
+  document.getElementById('msg').value=text;
+  statusText.textContent='Voice received. Preparing reply...';
+  send();
+ };
+
+ r.onerror=(event)=>{
+  statusText.textContent=
+   event.error==='not-allowed'
+   ?'Microphone permission denied. Allow microphone access in Safari settings.'
+   :'Voice error: '+event.error+'. Please try again.';
+ };
+
+ r.onend=()=>{
+  listening=false;
+  talkBtn.textContent='🎙 Talk with Priya';
+ };
+
+ return r;
 }
 
-function priyaReply(reply) {
-  speak(reply);
+function toggleMic(){
+ if(listening){
+  if(recognition)recognition.stop();
+  return;
+ }
+
+ if(!('SpeechRecognition' in window) &&
+    !('webkitSpeechRecognition' in window)){
+  statusText.textContent=
+   'Voice recognition is not supported in this browser. Try a supported browser.';
+  return;
+ }
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(text);
+ u.lang='en-IN';
+ u.rate=0.92;
+ let voices=speechSynthesis.getVoices();
+ let female=voices.find(v=>/female/i.test(v.name));
+ if(female)u.voice=female;
+ speechSynthesis.speak(u);
+
+ recognition=createRecognition();
+
+ if(!recognition)return;
+
+ try{
+  recognition.start();
+ }catch(e){
+  statusText.textContent='Please wait and try again.';
+ }
 }
 
-// Call this from your Start button
-function startPriya() {
-  priyaWelcome();
+function getAnswer(text){
+ const t=text.toLowerCase();
+
+ if(/hello|hi|hey|namaste/.test(t)){
+  return 'Hello Subroto Sir! How are you today?';
+ }
+ if(/your name|who are you/.test(t)){
+  return 'My name is Priya. I am your personal assistant.';
+ }
+ if(/time/.test(t)){
+  return 'The current time is '+new Date().toLocaleTimeString();
+ }
+ if(/date|today/.test(t)){
+  return 'Today is '+new Date().toDateString();
+ }
+ if(/how are you/.test(t)){
+  return 'I am doing well, Subroto Sir. How can I help you?';
+ }
+ return 'I heard you, Subroto Sir. I am Priya. I can help with your questions. Please tell me more.';
 }
+
+function send(){
+ let input=document.getElementById('msg');
+ let text=input.value.trim();
+ const input=document.getElementById('msg');
+ const text=input.value.trim();
+
+ if(!text)return;
+ let box=document.getElementById('messages');
+ box.innerHTML+='<p><b>You:</b> '+safe(text)+'</p>';
+ let answer='I am here to help you, Subroto Sir. Tell me more.';
+ if(/hello|hi/i.test(text))answer='Hello Subroto Sir! How are you today?';
+ if(/your name/i.test(text))answer='My name is Priya, your personal assistant.';
+ if(/time/i.test(text))answer='The current time is '+new Date().toLocaleTimeString();
+ box.innerHTML+='<p><b>Priya:</b> '+answer+'</p>';
+ box.scrollTop=box.scrollHeight;
+
+ addMessage('You',text);
+
+ const answer=getAnswer(text);
+ addMessage('Priya',answer);
+
+ input.value='';
+ speak(answer);
+}
+function safe(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+document.getElementById('msg').addEventListener('keydown',e=>{
+ if(e.key==='Enter')send();
+});
+
+language.addEventListener('change',()=>{
+ if(listening && recognition)recognition.stop();
+});
+
+function showDate(){
+ speak('Today is '+new Date().toDateString());
+ const answer='Today is '+new Date().toDateString();
+ addMessage('Priya',answer);
+ speak(answer);
+}
+
+function showNotes(){
+ let n=prompt('Subroto Sir, enter your note:');
+ const n=prompt('Subroto Sir, enter your note:');
+ if(n){
+  let old=localStorage.getItem('priyaNotes')||'';
+  const old=localStorage.getItem('priyaNotes')||'';
+  localStorage.setItem('priyaNotes',old+'\n'+n);
+  alert('Your note is saved, Sir!');
+ }
